@@ -90,6 +90,51 @@ textarea{min-height:90px;resize:vertical}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.step:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bar{display:none}
 footer{color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
+.pv{background:none;border:0;padding:6px 0 0;color:#1f6feb;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mv{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.mv[hidden]{display:none}
+.mv-in{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;width:min(340px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.mv-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mv-head h3{margin-right:auto;font-size:16px}
+.mv-x{background:none;border:0;font-size:26px;line-height:1;color:var(--mute);cursor:pointer;width:44px;height:44px}
+.phone{width:280px;max-width:100%;margin:0 auto;padding:10px;background:#1c1c1c;border-radius:34px}
+.scr{height:480px;overflow:hidden;background:#fff;color:#222;font-size:12px;line-height:1.45;position:relative;border-radius:24px;text-align:left}
+.mv-cap{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 6px}
+.mv-nav{display:flex;justify-content:space-between;gap:8px}
+.mv-nav button{flex:1;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;font-size:13px}
+.m-top b{color:#e5482e}
+.m-b{padding:12px 14px}
+.m-h{font-size:15px;font-weight:700;margin:0 0 8px}
+.m-card{border:1px solid #e5e5e5;border-radius:10px;padding:10px;margin-bottom:8px}
+.m-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.m-btn{display:block;text-align:center;background:#FF6347;color:#fff;border-radius:8px;padding:10px;font-weight:700;margin-top:8px}
+.m-btn.g{background:#fff;color:#222;border:1px solid #ddd}
+.m-btn.k{background:#FEE500;color:#191919}
+.m-in{border:1px solid #ddd;border-radius:8px;padding:8px 10px;color:#999;margin-bottom:8px;display:flex;justify-content:space-between}
+.m-img{background:linear-gradient(135deg,#eee8e2,#cfc6bd);border-radius:10px;height:100px;margin-bottom:10px}
+.m-l{height:7px;background:#eee;border-radius:4px;margin:7px 0}
+.m-chip{display:inline-block;border:1px solid #ddd;border-radius:99px;padding:4px 10px;margin:0 4px 6px 0}
+.m-chip.on{background:#FF6347;color:#fff;border-color:#FF6347}
+.m-s{color:#888;font-size:11px}
+.m-big{font-size:22px;font-weight:700;color:#e5482e}
+.m-red{color:#e5482e;font-weight:700}
+.m-av{width:38px;height:38px;border-radius:50%;background:#d9d2cb;flex:none}
+.m-flex{display:flex;gap:10px;align-items:center}
+.m-dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.m-pop{position:absolute;left:22px;right:22px;top:110px;background:#fff;border-radius:12px;overflow:hidden}
+.m-fix{position:absolute;left:0;right:0;bottom:0;display:flex}
+.m-fix span{flex:1;text-align:center;padding:13px;font-weight:700;color:#fff;background:#FF6347}
+.m-fix span+span{background:#FEE500;color:#191919}
+.m-bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin:10px 0 4px}
+.m-bars i{flex:1;background:#FF6347;border-radius:3px 3px 0 0;opacity:.85}
+.m-lock{position:absolute;inset:0;background:linear-gradient(160deg,#3b4a6b,#1d2333);color:#fff;text-align:center;padding-top:40px}
+.m-noti{margin:30px 12px 0;background:rgba(255,255,255,.92);color:#222;border-radius:14px;padding:10px 12px;text-align:left}
+.m-tl{border-left:2px solid #FF6347;margin-left:6px;padding-left:12px}
+.m-tl div{margin-bottom:12px}
+.m-tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;margin:0}
+.m-tbl th,.m-tbl td{border:1px solid #eee;padding:6px 4px;text-align:center;font-size:11px;background:#fff;color:#222;white-space:normal;width:auto}
+.m-tbl th{background:#f6f6f6}
 @media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav a{display:none}
@@ -171,8 +216,47 @@ th,td{padding:10px 8px;font-size:14px}
 <div class="bar"><span id="barTxt">26개 중 0개 고름</span><a href="#send">보내기 ↓</a></div>
 <footer class="band"><div class="wrap"><span class="nw">베러제이</span> · <span class="nw">상조회사 홈페이지 제작 준비 자료</span> · <span class="nw">2026년 12월 11일</span></div></footer>
 
+<div class="mv" id="mv" hidden><div class="mv-in" role="dialog" aria-modal="true" aria-labelledby="mvT">
+<div class="mv-head"><h3 id="mvT"></h3><button class="mv-x" id="mvX" type="button" aria-label="닫기">×</button></div>
+<div class="phone"><div class="scr" id="mvS"></div></div>
+<p class="mv-cap">예시 화면입니다. 회사 이름·번호·금액은 예시이며 실제 디자인은 달라질 수 있습니다.</p>
+<div class="mv-nav"><button id="mvP" type="button">‹ 이전 기능</button><button id="mvN" type="button">다음 기능 ›</button></div>
+</div></div>
+
 <script>
 {
+const TOP='<div class="m-top"><b>OO상조</b><span>≡</span></div>';
+const P=(h,b)=>TOP+`<div class="m-b"><div class="m-h">${h}</div>${b}</div>`;
+const L=n=>'<div class="m-l"></div>'.repeat(n);
+const R=(a,b)=>`<div class="m-row"><span>${a}</span><b>${b}</b></div>`;
+const MOCK={
+"회사 소개":P("회사 소개",'<div class="m-img"></div><b>대표 인사말</b>'+L(3)+'<b style="display:block;margin-top:10px">오시는 길</b><div class="m-img" style="height:70px;margin-top:6px"></div>'),
+"장례 상품 안내":P("장례 상품",['무빈소장','가족장','일반장'].map((n,i)=>`<div class="m-card"><b>${n}</b><div class="m-s">조문객 ${[0,100,200][i]}명 기준</div><div class="m-red" style="margin-top:4px">${[160,290,390][i]}만 원</div></div>`).join("")+'<div class="m-btn">상품 자세히 보기</div>'),
+"장례용품별 가격 공개":P("장례용품별 가격",R("수의 (국내산 면)","200,000원")+R("관 (오동나무)","200,000원")+R("유골함","150,000원")+R("장의차량","350,000원")+R("상복 대여","120,000원")+R("입관용품","170,000원")+'<div class="m-s" style="margin-top:8px">쓰지 않은 용품은 금액에서 빼 드립니다.</div>'),
+"무빈소 장례 안내":P("무빈소 장례",'<div class="m-s">빈소 없이 가족끼리 조용히 모시는 장례</div><div class="m-tl" style="margin-top:12px"><div><b>1. 안치</b><div class="m-s">장례식장 안치실로 모심</div></div><div><b>2. 입관</b><div class="m-s">가족 참관 가능</div></div><div><b>3. 화장·봉안</b><div class="m-s">화장 후 봉안</div></div></div><div class="m-card"><b>무빈소장</b> <span class="m-red">160만 원</span></div>'),
+"장례 절차 안내":P("장례 절차",'<div class="m-tl"><div><b>임종 직후</b><div class="m-s">상조회사에 연락, 안치</div></div><div><b>1일차</b><div class="m-s">빈소 차리기, 부고 알리기</div></div><div><b>2일차</b><div class="m-s">입관</div></div><div><b>3일차</b><div class="m-s">발인, 화장, 봉안</div></div><div><b>장례 후</b><div class="m-s">사망신고, 상속 등 체크리스트</div></div></div>'),
+"자주 묻는 질문":P("자주 묻는 질문",'<div class="m-card"><b>Q. 비용은 언제 내나요?</b><div class="m-s" style="margin-top:4px">A. 장례가 끝난 뒤 정산해서 내시면 됩니다.</div></div>'+["Q. 밤에도 연락할 수 있나요?","Q. 무빈소도 가능한가요?","Q. 카드 결제 되나요?"].map(q=>`<div class="m-row"><span>${q}</span><span>⌄</span></div>`).join("")),
+"장례지도사 소개":P("장례지도사",[["김OO","경력 12년","4.9"],["이OO","경력 8년","4.8"],["박OO","경력 6년","5.0"]].map(a=>`<div class="m-card m-flex"><div class="m-av"></div><div><b>${a[0]} 지도사</b><div class="m-s">${a[1]} · 후기 평점 ${a[2]}</div></div></div>`).join("")),
+"장례식장·장지 안내":P("장례식장 찾기",'<div class="m-in"><span>지역 검색</span><span>⌕</span></div>'+[["OO병원 장례식장","할인 20%"],["OO대학교 장례식장","할인 30%"],["OO추모공원 (봉안당)","할인 10%"]].map(a=>`<div class="m-row"><span>${a[0]}</span><span class="m-chip on" style="margin:0;padding:2px 8px">${a[1]}</span></div>`).join("")),
+"고객 후기":P("고객 후기",[["처음이라 막막했는데 하나하나 설명해 주셔서 든든했습니다.","김OO 님 · 가족장"],["추가 비용 없이 처음 말씀하신 금액 그대로였어요.","이OO 님 · 무빈소장"]].map(a=>`<div class="m-card"><div class="m-red">★★★★★</div><div style="margin:4px 0">${a[0]}</div><div class="m-s">${a[1]}</div></div>`).join("")+'<div class="m-btn g">후기 더 보기</div>'),
+"실제 장례 비용 사례":P("실제 비용 사례",'<div class="m-card"><b>OO병원 장례식장 · 가족장</b><div class="m-s">조문객 약 120명 · 3일장</div>'+R("상조 비용","2,700,000원")+R("추가 용품","110,000원")+R("빠진 용품","-80,000원")+'<div class="m-row" style="border:0"><b>합계</b><b class="m-red">2,730,000원</b></div><div class="m-img" style="height:60px;margin:6px 0 0"></div><div class="m-s">영수증 사진 (이름 가림)</div></div>'),
+"공지사항":P("공지사항",[["12월 무빈소장 할인 안내","12.01"],["설 연휴에도 24시간 상담합니다","11.20"],["협력 장례식장이 추가되었습니다","11.05"]].map(a=>`<div class="m-row"><span>${a[0]}</span><span class="m-s">${a[1]}</span></div>`).join("")),
+"알림 창(팝업)":P("OO상조",L(6))+'<div class="m-dim"></div><div class="m-pop"><div class="m-img" style="border-radius:0;height:90px;margin:0"></div><div style="padding:12px"><b>12월 무빈소장 할인</b><div class="m-s" style="margin-top:4px">이번 달 상담 고객 10만 원 할인</div></div><div class="m-flex" style="border-top:1px solid #eee;gap:0"><span style="flex:1;text-align:center;padding:10px" class="m-s">오늘 하루 보지 않기</span><b style="flex:1;text-align:center;padding:10px">닫기</b></div></div>',
+"간편 견적":P("간편 견적",'<div class="m-s">지역</div><div class="m-in"><span style="color:#222">서울 강남구</span><span>⌄</span></div><div class="m-s">예상 조문객 수</div><div style="margin:4px 0 10px"><span class="m-chip">무빈소</span><span class="m-chip on">50명</span><span class="m-chip">100명</span><span class="m-chip">200명+</span></div><div class="m-card" style="text-align:center;background:#fff6f4;border-color:#ffd2c9"><div class="m-s">예상 장례 비용</div><div class="m-big">약 290만 원</div><div class="m-s">장례식장 사용료 별도</div></div><div class="m-btn">이 견적으로 상담받기</div>'),
+"자세한 셀프 견적":P("셀프 견적",[["수의 (국내산 면)","200,000",1],["관 (오동나무)","200,000",1],["꽃 장식","100,000",0],["장의차량 1대","350,000",1],["추가 차량","350,000",0]].map(a=>`<div class="m-row"><span>${a[2]?"☑":"☐"} ${a[0]}</span><span>${a[1]}</span></div>`).join("")+'<div class="m-row" style="border:0;margin-top:6px"><b>합계</b><b class="m-red">750,000원</b></div><div class="m-btn">견적서 받기</div>'),
+"상품끼리 비교표":P("상품 비교",'<table class="m-tbl"><tr><th></th><th>무빈소</th><th>가족장</th><th>일반장</th></tr><tr><th>조문객</th><td>-</td><td>100명</td><td>200명</td></tr><tr><th>지도사</th><td>1명</td><td>1명</td><td>2명</td></tr><tr><th>접객</th><td>-</td><td>4명</td><td>8명</td></tr><tr><th>차량</th><td>1대</td><td>1대</td><td>2대</td></tr><tr><th>금액</th><td class="m-red">160만</td><td class="m-red">290만</td><td class="m-red">390만</td></tr></table>'),
+"견적 결과 받아 보기":P("견적 결과",'<div class="m-card" style="text-align:center"><div class="m-s">가족장 · 서울 · 50명</div><div class="m-big">약 290만 원</div></div><div class="m-s">받으실 휴대폰 번호</div><div class="m-in"><span>010-0000-0000</span></div><div class="m-btn">문자로 받기</div><div class="m-btn k">카카오톡으로 받기</div>'),
+"견적 후 바로 상담 연결":P("견적 결과",'<div class="m-card" style="text-align:center"><div class="m-s">가족장 · 서울 · 50명</div><div class="m-big">약 290만 원</div></div>'+L(2)+'<div class="m-btn" style="padding:14px;font-size:14px">이 견적으로 상담받기</div><div class="m-s" style="text-align:center;margin-top:6px">견적 내용이 상담사에게 함께 전달됩니다</div>'),
+"전화 바로 걸기 버튼":P("24시간 상담",'<div class="m-img" style="height:80px"></div>'+L(2)+'<div class="m-btn" style="padding:14px;font-size:15px">☎ 1588-0000 전화하기</div><div class="m-s" style="text-align:center;margin-top:6px">누르면 바로 전화가 연결됩니다</div>'),
+"카카오톡 상담 버튼":P("상담",L(3)+'<div class="m-btn k" style="padding:14px;font-size:14px">카카오톡으로 상담하기</div><div class="m-card" style="margin-top:12px;background:#b2c7d9;border:0"><div style="background:#fff;border-radius:8px;padding:6px 8px;width:80%">안녕하세요, OO상조입니다. 무엇을 도와드릴까요?</div></div>'),
+"상담 신청서":P("상담 신청",'<div class="m-s">이름</div><div class="m-in"><span>이름을 적어 주세요</span></div><div class="m-s">전화번호</div><div class="m-in"><span>010-0000-0000</span></div><div class="m-s">남기실 말씀 (선택)</div><div class="m-in" style="height:50px"></div><div class="m-s">☑ 개인정보 수집에 동의합니다</div><div class="m-btn">상담 신청하기</div>'),
+"상담 내용 고르기":P("어떤 상황이신가요?",'<div class="m-card" style="border:2px solid #FF6347;padding:14px"><b>지금 장례가 필요해요</b><div class="m-s">24시간 바로 안내해 드립니다</div></div><div class="m-card" style="padding:14px"><b>미리 준비하고 싶어요</b><div class="m-s">비용과 절차를 차분히 알려 드립니다</div></div><div class="m-btn">다음</div>'),
+"통화 원하는 시간 고르기":P("편한 연락 시간",'<div class="m-s">언제 전화드릴까요?</div><div style="margin:6px 0 10px"><span class="m-chip">지금 바로</span><span class="m-chip">오전</span><span class="m-chip on">오후 2~5시</span><span class="m-chip">저녁</span></div>'+L(2)+'<div class="m-btn">신청하기</div>'),
+"휴대폰 인증":P("휴대폰 인증",'<div class="m-s">전화번호</div><div class="m-flex" style="gap:6px"><div class="m-in" style="flex:1;margin:0"><span>010-0000-0000</span></div><span class="m-btn g" style="margin:0;padding:8px">인증요청</span></div><div class="m-s" style="margin-top:10px">문자로 받은 번호 6자리</div><div class="m-in"><span>______</span><span class="m-red">2:59</span></div><div class="m-btn">확인</div>'),
+"늘 보이는 상담 버튼":P("장례 절차",'<div class="m-img"></div>'+L(9)+'<div class="m-s">화면을 내려도 아래 버튼은 그대로 있습니다</div>')+'<div class="m-fix"><span>☎ 전화 상담</span><span>카카오톡</span></div>',
+"신청 알림 받기":'<div class="m-lock"><div style="font-size:42px;font-weight:300">9:41</div><div class="m-s" style="color:#cfd6e6">12월 11일 목요일</div><div class="m-noti"><div class="m-s">문자 · 지금</div><b>[OO상조] 새 상담 신청</b><div>김OO님 / 010-0000-0000<br>지금 장례가 필요해요</div></div></div>',
+"방문자 수 확인":P("방문자 현황",'<div class="m-s">오늘 방문</div><div class="m-big">128명</div><div class="m-bars">'+[40,55,35,70,60,85,100].map(h=>`<i style="height:${h}%"></i>`).join("")+'</div><div class="m-flex m-s" style="justify-content:space-between"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>'+R("네이버 검색","52%")+R("카카오톡 공유","21%")+R("직접 방문","27%"))
+};
 const CORE=[
 ["어떤 곳?","인천의 작은 후불제 상조회사.\n‘비용을 다 보여 준다’를 강조","서울의 규모 있는 장례 회사.\n상품과 장례 정보가 많음"],
 ["상품과 가격","상품 1개 (조문객 100명 기준)\n품목마다 가격을 모두 공개","규모별 3가지\n무빈소 159만 / 가족장 289만 / 일반장 389만 원"],
@@ -244,7 +328,7 @@ $("cmpMore").innerHTML=MORE.map(r=>r.length===1?`<tr class="sec"><td colspan="3"
 $("list").innerHTML=SECTS.map((s,si)=>`<details class="grp" id="g${si}"${si===0?" open":""}>
 <summary><h3>${esc(s[0])}</h3><span class="cnt" id="c${si}"></span></summary>
 ${items.filter(i=>i.sec===si).map(i=>`<div class="item" id="${i.id}">
-<div><h4>${esc(i.name)}${i.isNew?'<span class="tag">새로 제안</span>':""}</h4><p>${esc(i.desc)}</p>${i.adm?`<p class="adm"><span class="admk">관리기능추가됨</span>${esc(i.adm)}</p>`:""}</div>
+<div><h4>${esc(i.name)}${i.isNew?'<span class="tag">새로 제안</span>':""}</h4><p>${esc(i.desc)}</p>${i.adm?`<p class="adm"><span class="admk">관리기능추가됨</span>${esc(i.adm)}</p>`:""}${MOCK[i.name]?`<button class="pv" type="button" data-pv="${i.id}">예시 화면 보기</button>`:""}</div>
 <div class="seg" role="group" aria-label="${esc(i.name)}">${[1,2].map(v=>`<button type="button" data-id="${i.id}" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join("")}</div>
 </div>`).join("")}
 <div class="gmemo"><label for="gm${si}">${esc(s[0])}에서 원하시는 점 (선택)</label><textarea id="gm${si}" rows="2" placeholder="자유롭게 적어 주세요"></textarea></div>
@@ -301,6 +385,17 @@ resetBtn.addEventListener("click",()=>{
 if(!armed){armed=true;resetBtn.textContent="한 번 더 누르면 모두 지워집니다";setTimeout(()=>{armed=false;resetBtn.textContent="처음부터 다시 하기"},4000);return}
 armed=false;resetBtn.textContent="처음부터 다시 하기";state={pick:{},gmemo:{},info:{}};save();render();msg.textContent="모두 지웠습니다.";
 });
+
+const mv=$("mv"),pvItems=items.filter(i=>MOCK[i.name]);let pvAt=0,pvFrom=null;
+const showPv=k=>{pvAt=(k+pvItems.length)%pvItems.length;const it=pvItems[pvAt];$("mvT").textContent=`${it.no}. ${it.name}`;$("mvS").innerHTML=MOCK[it.name]};
+const openPv=id=>{pvFrom=document.activeElement;showPv(pvItems.findIndex(i=>i.id===id));mv.hidden=false;document.body.style.overflow="hidden";$("mvX").focus()};
+const closePv=()=>{mv.hidden=true;document.body.style.overflow="";if(pvFrom)pvFrom.focus()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pv]");if(b)openPv(b.dataset.pv)});
+$("mvX").addEventListener("click",closePv);
+$("mvP").addEventListener("click",()=>showPv(pvAt-1));
+$("mvN").addEventListener("click",()=>showPv(pvAt+1));
+mv.addEventListener("click",e=>{if(e.target===mv)closePv()});
+document.addEventListener("keydown",e=>{if(mv.hidden)return;if(e.key==="Escape")closePv();else if(e.key==="ArrowLeft")showPv(pvAt-1);else if(e.key==="ArrowRight")showPv(pvAt+1)});
 
 const start=d=>{
 try{const s=localStorage.getItem(KEY);if(s)load(JSON.parse(s))}catch(e){}
