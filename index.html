@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상조 홈페이지 기능 고르기</title>
-<meta name="claude:search" content="상조회사 홈페이지를 만들기 전에 참고 사이트 두 곳의 핵심 차이를 보고, 새 홈페이지에 넣을 기능 중 필요한 것만 눌러 고르는 체크리스트 페이지입니다. 분야별로 접었다 펴는 목록에서 필요 또는 필요 없음을 누르고, 관리 화면이 필요한 기능은 파란 알약 모양의 관리기능추가됨 표시로 구분하며, 기본 정보 세 칸을 적어 보내기 버튼으로 전달합니다. 흰 바탕에 짙은 회색 글자와 토마토색 포인트를 쓴 견적서 같은 모습입니다.">
+<meta name="claude:search" content="상조회사 홈페이지를 만들기 전에 참고 사이트 두 곳의 핵심 차이를 보고, 새 홈페이지에 넣을 기능 중 필요한 것만 눌러 고르는 체크리스트 페이지입니다. 분야별로 접었다 펴는 목록에서 필요 또는 필요 없음을 누르고, 관리 화면이 필요한 기능은 파란 알약 모양의 관리기능추가됨 표시로 구분하며, 기능마다 예시 화면 보기를 누르면 휴대폰 모양의 간단한 예시 화면이 뜹니다. 기본 정보 세 칸을 적어 보내기 버튼으로 전달합니다. 흰 바탕에 짙은 회색 글자와 토마토색 포인트를 쓴 견적서 같은 모습입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -254,7 +254,7 @@ const MOCK={
 "통화 원하는 시간 고르기":P("편한 연락 시간",'<div class="m-s">언제 전화드릴까요?</div><div style="margin:6px 0 10px"><span class="m-chip">지금 바로</span><span class="m-chip">오전</span><span class="m-chip on">오후 2~5시</span><span class="m-chip">저녁</span></div>'+L(2)+'<div class="m-btn">신청하기</div>'),
 "휴대폰 인증":P("휴대폰 인증",'<div class="m-s">전화번호</div><div class="m-flex" style="gap:6px"><div class="m-in" style="flex:1;margin:0"><span>010-0000-0000</span></div><span class="m-btn g" style="margin:0;padding:8px">인증요청</span></div><div class="m-s" style="margin-top:10px">문자로 받은 번호 6자리</div><div class="m-in"><span>______</span><span class="m-red">2:59</span></div><div class="m-btn">확인</div>'),
 "늘 보이는 상담 버튼":P("장례 절차",'<div class="m-img"></div>'+L(9)+'<div class="m-s">화면을 내려도 아래 버튼은 그대로 있습니다</div>')+'<div class="m-fix"><span>☎ 전화 상담</span><span>카카오톡</span></div>',
-"신청 알림 받기":'<div class="m-lock"><div style="font-size:42px;font-weight:300">9:41</div><div class="m-s" style="color:#cfd6e6">12월 11일 목요일</div><div class="m-noti"><div class="m-s">문자 · 지금</div><b>[OO상조] 새 상담 신청</b><div>김OO님 / 010-0000-0000<br>지금 장례가 필요해요</div></div></div>',
+"신청 알림 받기":'<div class="m-lock"><div style="font-size:42px;font-weight:300">9:41</div><div class="m-s" style="color:#cfd6e6">12월 11일 금요일</div><div class="m-noti"><div class="m-s">문자 · 지금</div><b>[OO상조] 새 상담 신청</b><div>김OO님 / 010-0000-0000<br>지금 장례가 필요해요</div></div></div>',
 "방문자 수 확인":P("방문자 현황",'<div class="m-s">오늘 방문</div><div class="m-big">128명</div><div class="m-bars">'+[40,55,35,70,60,85,100].map(h=>`<i style="height:${h}%"></i>`).join("")+'</div><div class="m-flex m-s" style="justify-content:space-between"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>'+R("네이버 검색","52%")+R("카카오톡 공유","21%")+R("직접 방문","27%"))
 };
 const CORE=[
