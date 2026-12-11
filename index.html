@@ -22,7 +22,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2{font-weight:700;color:var(--head);line-height:1.25;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(27px,4.4vw,43px)}
-h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:16px}
 h3{font-size:17px;margin:0;color:var(--head)}
 p{margin:0 0 10px}
 .wrap{max-width:1000px;margin:0 auto}
@@ -68,11 +68,12 @@ details.more>summary{display:inline-flex;align-items:center;min-height:44px;curs
 .seg button[aria-pressed=true][data-v="1"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 .seg button[aria-pressed=true][data-v="2"]{background:var(--line);border-color:var(--ind);color:var(--ink);font-weight:700}
 .adm{margin-top:8px!important;font-size:13px!important}
-.admk{display:inline-block;font-size:12px;font-weight:700;line-height:1;color:#fff;background:#1f6feb;border-radius:99px;padding:5px 10px;margin-right:6px;vertical-align:1px;white-space:nowrap;box-shadow:0 1px 3px rgba(31,111,235,.35)}
-.chip{display:inline-block;font-size:13px;font-weight:700;line-height:1;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);background:var(--bg);white-space:nowrap;vertical-align:1px}
+.admk{display:inline-block;font-size:12px;font-weight:700;line-height:1;color:#fff;background:#1f6feb;border-radius:99px;padding:4px 9px;margin-right:6px;vertical-align:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(31,111,235,.35)}
+.chip{display:inline-block;font-size:12px;font-weight:700;line-height:1;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:0 2px;color:var(--ink);background:var(--bg);white-space:nowrap;vertical-align:2px}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.note2{font-size:14px;color:var(--mute);margin:8px 0 0}
+.note2{font-size:14px;line-height:1.7;color:var(--mute);margin:12px 0 0;padding-left:.9em;text-indent:-.9em}
 .one{max-width:none}
+.pk{margin:0;line-height:1.85}
 .gmemo{padding:14px 18px 18px;background:var(--panel)}
 .gmemo label{font-size:14px}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -191,9 +192,9 @@ footer{padding-bottom:28px}
 
 <section class="band" id="pick"><div class="wrap">
 <h2>② 신규 사이트 필요 기능</h2>
-<p class="lead">기능을 검토하시고 <span class="chip on">필요</span> 또는 <span class="chip">필요 없음</span>을 눌러 주세요.</p>
+<p class="lead pk">기능을 검토하시고 <span class="chip on">필요</span> 또는 <span class="chip">필요 없음</span>을 눌러 주세요.</p>
 <p class="note2">* 어떤 기능인지 모르는 부분은 비워 두셔도 됩니다. 분야 이름을 누르면 목록이 펼쳐집니다.</p>
-<p class="lead one" style="margin-top:14px"><span class="admk">관리기능추가됨</span> 표시가 있는 기능은 사용자가 내용을 직접 등록하거나 수정할 수 있는 <b>관리 화면</b>이 함께 필요합니다.</p>
+<p class="lead one pk" style="margin-top:18px"><span class="admk">관리기능추가됨</span> 표시가 있는 기능은 사용자가 내용을 직접 등록하거나 수정할 수 있는 <b>관리 화면</b>이 함께 필요합니다.</p>
 <div id="list"></div>
 </div></section>
 
