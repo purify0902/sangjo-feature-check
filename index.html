@@ -36,7 +36,8 @@ nav b{color:var(--head);margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;opacity:.85;padding:6px 0;font-size:14px}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin-top:14px}
+table{border-collapse:collapse;width:100%;margin-top:14px;table-layout:fixed}
+thead th:first-child{width:8.5em}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
 thead th{color:var(--head);border-top:2px solid var(--ind);border-bottom:2px solid var(--ind)}
 tbody th{width:8.5em;color:var(--head);background:var(--panel)}
@@ -87,7 +88,7 @@ footer{color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
 @media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav a{display:none}
-tbody th{width:5.2em}
+tbody th,thead th:first-child{width:5.2em}
 th,td{padding:10px 8px;font-size:14px}
 .item{grid-template-columns:minmax(0,1fr);padding:12px 14px}
 .seg button{flex:1}
