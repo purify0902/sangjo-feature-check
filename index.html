@@ -184,6 +184,8 @@ footer{padding-bottom:28px}
 
 <section class="band" id="compare" style="background:var(--panel)"><div class="wrap">
 <h2>① 두 비교 사이트 분석 결과</h2>
+<p class="lead one" style="margin:0">참고한 상조회사 두 곳(에노스장례·고이)의 홈페이지를 비교했습니다. 궁금하실 때만 펼쳐 보세요.</p>
+<details class="more cmp"><summary>두 사이트 비교 펼쳐 보기</summary>
 <h3 class="sub">핵심 차이</h3>
 <div class="scroll"><table>
 <thead><tr><th></th><th>에노스장례</th><th>고이</th></tr></thead>
@@ -195,14 +197,15 @@ footer{padding-bottom:28px}
 <tbody id="cmpMore"></tbody>
 </table></div>
 <p class="small sites"><span>※ 에노스장례 www.enosh.or.kr</span><span>※ 고이 www.goifuneral.co.kr</span></p>
+</details>
 </div></section>
 
 <section class="band" id="pick"><div class="wrap">
 <h2>② 신규 사이트 필요 기능</h2>
-<p class="lead pk">아시는 기능만 <span class="chip on">필요</span> 또는 <span class="chip">필요 없음</span>을 눌러 주세요.</p><div class="notes">
-<p class="note2">* 고르신 내용을 보고 견적을 따로 드립니다.</p><p class="note2">* 어떤 기능인지 모르는 부분은 비워 두셔도 됩니다. 분야 이름을 누르면 목록이 펼쳐집니다.</p>
-<p class="note2">* <span class="admk">직접 수정 가능</span> 회사에서 내용을 직접 올리고 고칠 수 있는 <b>관리 화면</b>이 함께 만들어집니다.</p><p class="note2">* <span class="tag" style="margin-left:0">새로 제안</span> 두 참고 사이트에는 없지만 있으면 좋은 기능입니다.</p><p class="note2">* <span class="feek">사용료 있음</span> 문자·알림톡을 보낼 때마다 건당 사용료가 따로 듭니다. 메일로 받으면 사용료가 없습니다.</p><p class="note2">* 개인정보 처리방침, 운영시간 안내, 네이버·구글 검색 등록은 고르지 않아도 기본으로 들어갑니다.</p></div>
+<p class="lead pk">자주 쓰는 기능은 미리 <span class="chip on">필요</span>로 골라 두었습니다. 아닌 것만 <span class="chip">필요 없음</span>으로 바꿔 주세요.</p><div class="notes">
+<p class="note2">* 모르는 기능은 그대로 두셔도 됩니다. 고르신 내용을 보고 견적을 따로 드립니다.</p></div>
 <div id="list"></div>
+<p class="note2" style="margin-top:16px">* 개인정보 처리방침, 운영시간 안내, 네이버·구글 검색 등록은 고르지 않아도 기본으로 들어갑니다.</p>
 </div></section>
 
 <section class="band" id="info" style="background:var(--panel)"><div class="wrap">
@@ -330,7 +333,8 @@ const SECTS=[
 ];
 const LBL={1:"필요",2:"필요 없음"};
 const FIELDS=[["f_co","회사 이름"],["f_who","담당자 성함 / 연락처"],["f_tel","대표 전화"],["f_kakao","카카오톡 채널"],["f_dom","도메인"],["f_logo","로고 파일"],["f_price","상품 가격표"],["f_open","열고 싶은 날"],["f_mood","원하는 분위기"]];
-const KEY="sangjo-pick-v5";
+const KEY="sangjo-pick-v6";
+const REC=new Set(["회사 소개","장례 상품 안내","장례 절차 안내","자주 묻는 질문","간편 견적","전화 바로 걸기 버튼","카카오톡 상담 버튼","상담 신청서","늘 보이는 상담 버튼"]);
 const ENDPOINT="https://formsubmit.co/ajax/purify0902@gmail.com";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -359,7 +363,7 @@ const buildText=()=>{
 const L=["[상조 홈페이지 기능 선택 결과]"],inf=[];
 FIELDS.forEach(([id,l])=>{const v=(state.info[id]||"").trim();if(v)inf.push(`${l}: ${v}`)});
 if(inf.length)L.push("",...inf);
-[1,2].forEach(v=>{const list=items.filter(i=>state.pick[i.id]===v);if(list.length){L.push("",`■ ${LBL[v]} (${list.length}개)`);list.forEach(i=>L.push(`${i.no}. ${i.name}${v===1&&i.adm?` [직접 수정 가능: ${i.adm}]`:""}${v===1&&i.fee?` [사용료 있음: ${i.fee}]`:""}`))}});
+[1,2].forEach(v=>{const list=items.filter(i=>state.pick[i.id]===v);if(list.length){L.push("",`■ ${LBL[v]} (${list.length}개)`);list.forEach(i=>L.push(`${i.no}. ${i.name}${REC.has(i.name)?" (미리 추천)":""}${v===1&&i.adm?` [직접 수정 가능: ${i.adm}]`:""}${v===1&&i.fee?` [사용료 있음: ${i.fee}]`:""}`))}});
 const rest=items.filter(i=>!state.pick[i.id]);
 if(rest.length){L.push("",`■ 아직 안 고름 (${rest.length}개)`);L.push(rest.map(i=>`${i.no}. ${i.name}`).join(", "))}
 const gm=SECTS.map((s,si)=>[s[0],(state.gmemo[si]||"").trim()]).filter(x=>x[1]);
@@ -419,7 +423,8 @@ mv.addEventListener("click",e=>{if(e.target===mv)closePv()});
 document.addEventListener("keydown",e=>{if(mv.hidden)return;if(e.key==="Escape")closePv();else if(e.key==="ArrowLeft")showPv(pvAt-1);else if(e.key==="ArrowRight")showPv(pvAt+1)});
 
 const start=d=>{
-try{const s=localStorage.getItem(KEY);if(s)load(JSON.parse(s))}catch(e){}
+let had=false;try{const s=localStorage.getItem(KEY);if(s){load(JSON.parse(s));had=true}}catch(e){}
+if(!had)items.forEach(i=>{if(REC.has(i.name))state.pick[i.id]=1});
 if(d&&d.pick&&Object.keys(d.pick).length)load(d);
 render();
 };
