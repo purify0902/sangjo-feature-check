@@ -59,7 +59,8 @@ details.more>summary{display:inline-flex;align-items:center;min-height:44px;curs
 .grp[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .grp[open]>summary{border-bottom:2px solid var(--ind)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
-.item h4{margin:0;font-size:16px;color:var(--ink)}
+.item h4{margin:0;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.item h4>span{margin-right:auto}
 .item p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
 .tag{font-size:12px;font-weight:700;color:var(--acc-d);border:1px solid currentColor;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .seg{display:flex;gap:6px}
@@ -70,7 +71,8 @@ details.more>summary{display:inline-flex;align-items:center;min-height:44px;curs
 .admk{display:inline-block;font-size:12px;font-weight:700;line-height:1;color:#fff;background:#1f6feb;border-radius:99px;padding:5px 10px;margin-right:6px;vertical-align:1px;white-space:nowrap;box-shadow:0 1px 3px rgba(31,111,235,.35)}
 .chip{display:inline-block;font-size:13px;font-weight:700;line-height:1;border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);background:var(--bg);white-space:nowrap;vertical-align:1px}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.note2{font-size:14px;color:var(--mute);margin:6px 0 0;padding-left:1em;text-indent:-1em;max-width:62ch}
+.note2{font-size:14px;color:var(--mute);margin:6px 0 0}
+.one{max-width:none}
 .gmemo{padding:14px 18px 18px;background:var(--panel)}
 .gmemo label{font-size:14px}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -90,7 +92,8 @@ textarea{min-height:90px;resize:vertical}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.step:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bar{display:none}
 footer{color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
-.pv{background:none;border:0;padding:6px 0 0;color:#1f6feb;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pv{flex:none;background:var(--bg);border:1.5px solid #1f6feb;border-radius:99px;padding:5px 12px;color:#1f6feb;font:700 12px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;min-height:30px}
+.pv:hover{background:#1f6feb;color:#fff}
 .mv{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;overflow:auto}
 .mv[hidden]{display:none}
 .mv-in{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;width:min(340px,100%);max-height:calc(100vh - 32px);overflow:auto}
@@ -180,7 +183,7 @@ th,td{padding:10px 8px;font-size:14px}
 <h2>② 신규 사이트 필요 기능</h2>
 <p class="lead">기능을 검토하시고 <span class="chip on">필요</span> 또는 <span class="chip">필요 없음</span>을 눌러 주세요.</p>
 <p class="note2">* 어떤 기능인지 모르는 부분은 비워 두셔도 됩니다. 분야 이름을 누르면 목록이 펼쳐집니다.</p>
-<p class="lead" style="margin-top:14px"><span class="admk">관리기능추가됨</span> 표시가 있는 기능은<br>사용자가 내용을 직접 등록하거나 수정할 수 있는 <b>관리 화면</b>이 함께 필요합니다.</p>
+<p class="lead one" style="margin-top:14px"><span class="admk">관리기능추가됨</span> 표시가 있는 기능은 사용자가 내용을 직접 등록하거나 수정할 수 있는 <b>관리 화면</b>이 함께 필요합니다.</p>
 <div class="base"><b>기본으로 들어가는 기능</b><span class="nw">휴대폰 화면 맞춤</span> · <span class="nw">네이버·구글 검색 노출</span> <span class="nw note">(고르지 않으셔도 됩니다)</span></div>
 <div id="list"></div>
 </div></section>
@@ -328,7 +331,7 @@ $("cmpMore").innerHTML=MORE.map(r=>r.length===1?`<tr class="sec"><td colspan="3"
 $("list").innerHTML=SECTS.map((s,si)=>`<details class="grp" id="g${si}"${si===0?" open":""}>
 <summary><h3>${esc(s[0])}</h3><span class="cnt" id="c${si}"></span></summary>
 ${items.filter(i=>i.sec===si).map(i=>`<div class="item" id="${i.id}">
-<div><h4>${esc(i.name)}${i.isNew?'<span class="tag">새로 제안</span>':""}</h4><p>${esc(i.desc)}</p>${i.adm?`<p class="adm"><span class="admk">관리기능추가됨</span>${esc(i.adm)}</p>`:""}${MOCK[i.name]?`<button class="pv" type="button" data-pv="${i.id}">예시 화면 보기</button>`:""}</div>
+<div><h4><span>${esc(i.name)}${i.isNew?'<span class="tag">새로 제안</span>':""}</span>${MOCK[i.name]?`<button class="pv" type="button" data-pv="${i.id}" aria-label="${esc(i.name)} 예시화면">예시화면</button>`:""}</h4><p>${esc(i.desc)}</p>${i.adm?`<p class="adm"><span class="admk">관리기능추가됨</span>${esc(i.adm)}</p>`:""}</div>
 <div class="seg" role="group" aria-label="${esc(i.name)}">${[1,2].map(v=>`<button type="button" data-id="${i.id}" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join("")}</div>
 </div>`).join("")}
 <div class="gmemo"><label for="gm${si}">${esc(s[0])}에서 원하시는 점 (선택)</label><textarea id="gm${si}" rows="2" placeholder="자유롭게 적어 주세요"></textarea></div>
