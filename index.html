@@ -35,16 +35,6 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10
 nav b{color:var(--head);margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;opacity:.85;padding:6px 0;font-size:14px}
 nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;margin-top:24px}
-.step{display:block;background:var(--panel);border-top:5px solid var(--acc);border-radius:14px;padding:22px;color:var(--ink);text-decoration:none}
-.step:hover{background:color-mix(in srgb,var(--acc) 7%,var(--panel))}
-.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:18px;margin-bottom:12px}
-.step h3{font-size:clamp(18px,2.2vw,22px);margin-bottom:4px}
-.step p{color:var(--mute);margin:0 0 12px}
-.step em{font-style:normal;font-weight:700;color:var(--acc-d)}
-.arrow{align-self:center;font-size:30px;color:var(--acc)}
-.pbar{display:block;height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin-top:14px}
 th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -95,8 +85,6 @@ footer{color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
 @media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav a{display:none}
-.flow{grid-template-columns:minmax(0,1fr)}
-.arrow{justify-self:center;transform:rotate(90deg);font-size:24px;line-height:1}
 tbody th{width:5.2em}
 th,td{padding:10px 8px;font-size:14px}
 .item{grid-template-columns:minmax(0,1fr);padding:12px 14px}
@@ -109,7 +97,7 @@ th,td{padding:10px 8px;font-size:14px}
 .bar{display:flex;position:sticky;bottom:0;z-index:5;background:var(--ind);color:#fff;justify-content:space-between;align-items:center;padding:10px 16px;font-size:14px}
 .bar a{color:#fff;font-weight:700}
 }
-@media(prefers-reduced-motion:reduce){.pbar i,.grp>summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.grp>summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -118,11 +106,6 @@ th,td{padding:10px 8px;font-size:14px}
 <header class="band"><div class="wrap">
 <h1>새 홈페이지에 어떤 기능을 넣을까요?</h1>
 <p class="lead" style="margin-top:12px">새 홈페이지의 중심은 <b><span class="nw">회사·상품 소개,</span> <span class="nw">장례 비용 견적,</span> <span class="nw">상담 신청</span></b> 세 가지입니다.<br>아래 순서대로 봐 주세요.</p>
-<div class="flow">
-<a class="step" href="#compare"><span class="num">1</span><h3>두 비교 사이트 분석 결과</h3><p>참고할 상조회사 홈페이지 두 곳의 핵심 차이입니다.</p><em>읽어 보기 ↓</em></a>
-<span class="arrow" aria-hidden="true">→</span>
-<a class="step" href="#pick"><span class="num">2</span><h3>신규 사이트 필요 기능</h3><p>필요한 기능만 눌러 주세요.</p><em id="prog">30개 중 0개 고름</em><span class="pbar"><i id="pfill"></i></span></a>
-</div>
 </div></header>
 
 <section class="band" id="compare" style="background:var(--panel)"><div class="wrap">
@@ -272,7 +255,7 @@ const render=()=>{
 let done=0;
 items.forEach(i=>{const v=state.pick[i.id]||0;if(v)done++;document.querySelectorAll(`.seg button[data-id="${i.id}"]`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===v)))});
 SECTS.forEach((s,si)=>{const its=items.filter(i=>i.sec===si),n=its.filter(i=>state.pick[i.id]).length;$("c"+si).innerHTML=`${its.length}개 중 <b>${n}</b>개 고름`;const t=$("gm"+si);if(document.activeElement!==t)t.value=state.gmemo[si]||""});
-const pt=`${items.length}개 중 ${done}개 고름`;$("prog").textContent=pt;$("barTxt").textContent=pt;$("pfill").style.width=(done/items.length*100)+"%";
+$("barTxt").textContent=`${items.length}개 중 ${done}개 고름`;
 FIELDS.concat([["f_etc"]]).forEach(([id])=>{const el=$(id);if(document.activeElement!==el)el.value=state.info[id]||""});
 $("preview").textContent=buildText();
 };
