@@ -338,7 +338,7 @@ let state={pick:{},gmemo:{},info:{}};
 const load=d=>{if(d&&d.pick){state={pick:{},gmemo:d.gmemo||{},info:d.info||{}};for(const k in d.pick)if(d.pick[k]===1||d.pick[k]===2)state.pick[k]=d.pick[k]}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 
-const cell=s=>{const a=String(s).split("\n");return a.length>1?a.map(l=>`<span class="li">${esc(l)}</span>`).join(""):esc(s)};
+const cell=s=>{const a=String(s).split("\n");return a.filter(l=>l.trim()).map(l=>`<span class="li">${esc(l)}</span>`).join("")};
 const row=r=>`<tr><th scope="row">${esc(r[0])}</th><td>${cell(r[1])}</td><td>${cell(r[2])}</td></tr>`;
 $("cmpCore").innerHTML=CORE.map(row).join("");
 $("cmpMore").innerHTML=MORE.map(r=>r.length===1?`<tr class="sec"><td colspan="3">${esc(r[0])}</td></tr>`:row(r)).join("");
