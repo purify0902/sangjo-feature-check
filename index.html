@@ -236,7 +236,7 @@ footer{padding-bottom:28px}
 </div>
 </div></section>
 
-<div class="bar"><span id="barTxt">26개 중 0개 고름</span><a href="#send">보내러 가기 ↓</a></div>
+<div class="bar"><span id="barTxt">25개 중 0개 고름</span><a href="#send">보내러 가기 ↓</a></div>
 <footer class="band"><div class="wrap"><span class="nw">베러제이</span> · <span class="nw">상조회사 홈페이지 제작 준비 자료</span> · <span class="nw">2026년 12월 11일</span></div></footer>
 
 <div class="mv" id="mv" hidden><div class="mv-in" role="dialog" aria-modal="true" aria-labelledby="mvT">
@@ -260,7 +260,6 @@ const MOCK={
 "장례 절차 안내":P("장례 절차",'<div class="m-tl"><div><b>임종 직후</b><div class="m-s">상조회사에 연락, 안치</div></div><div><b>1일차</b><div class="m-s">빈소 차리기, 부고 알리기</div></div><div><b>2일차</b><div class="m-s">입관</div></div><div><b>3일차</b><div class="m-s">발인, 화장, 봉안</div></div><div><b>장례 후</b><div class="m-s">사망신고, 상속 등 체크리스트</div></div></div>'),
 "자주 묻는 질문":P("자주 묻는 질문",'<div class="m-card"><b>Q. 비용은 언제 내나요?</b><div class="m-s" style="margin-top:4px">A. 장례가 끝난 뒤 정산해서 내시면 됩니다.</div></div>'+["Q. 밤에도 연락할 수 있나요?","Q. 무빈소도 가능한가요?","Q. 카드 결제 되나요?"].map(q=>`<div class="m-row"><span>${q}</span><span>⌄</span></div>`).join("")),
 "장례지도사 소개":P("장례지도사",[["김OO","경력 12년","4.9"],["이OO","경력 8년","4.8"],["박OO","경력 6년","5.0"]].map(a=>`<div class="m-card m-flex"><div class="m-av"></div><div><b>${a[0]} 지도사</b><div class="m-s">${a[1]} · 후기 평점 ${a[2]}</div></div></div>`).join("")),
-"장례식장·장지 안내":P("장례식장 찾기",'<div class="m-in"><span>지역 검색</span><span>⌕</span></div>'+[["OO병원 장례식장","할인 20%"],["OO대학교 장례식장","할인 30%"],["OO추모공원 (봉안당)","할인 10%"]].map(a=>`<div class="m-row"><span>${a[0]}</span><span class="m-chip on" style="margin:0;padding:2px 8px">${a[1]}</span></div>`).join("")),
 "고객 후기":P("고객 후기",[["처음이라 막막했는데 하나하나 설명해 주셔서 든든했습니다.","김OO 님 · 가족장"],["추가 비용 없이 처음 말씀하신 금액 그대로였어요.","이OO 님 · 무빈소장"]].map(a=>`<div class="m-card"><div class="m-red">★★★★★</div><div style="margin:4px 0">${a[0]}</div><div class="m-s">${a[1]}</div></div>`).join("")+'<div class="m-btn g">후기 더 보기</div>'),
 "실제 장례 비용 사례":P("실제 비용 사례",'<div class="m-card"><b>OO병원 장례식장 · 가족장</b><div class="m-s">조문객 약 120명 · 3일장</div>'+R("상조 비용","2,700,000원")+R("추가 용품","110,000원")+R("빠진 용품","-80,000원")+'<div class="m-row" style="border:0"><b>합계</b><b class="m-red">2,730,000원</b></div><div class="m-img" style="height:60px;margin:6px 0 0"></div><div class="m-s">영수증 사진 (이름 가림)</div></div>'),
 "공지사항":P("공지사항",[["12월 무빈소장 할인 안내","12.01"],["설 연휴에도 24시간 상담합니다","11.20"],["협력 장례식장이 추가되었습니다","11.05"]].map(a=>`<div class="m-row"><span>${a[0]}</span><span class="m-s">${a[1]}</span></div>`).join("")),
@@ -308,7 +307,6 @@ const SECTS=[
 ["장례 절차 안내","돌아가신 직후부터 장례 후까지 할 일을 순서대로"],
 ["자주 묻는 질문","“비용은 언제 내나요?” 같은 질문과 답",0,"질문과 답 추가·수정"],
 ["장례지도사 소개","장례를 맡는 직원의 사진과 경력",0,"직원 추가·삭제, 사진·경력 수정"],
-["장례식장·장지 안내","함께 일하는 장례식장, 할인되는 곳, 장지 정보",0,"장소 추가·삭제, 할인 정보 수정"],
 ["고객 후기","이용하신 가족의 글이나 손글씨 후기 사진",0,"후기 올리기·숨기기·삭제"],
 ["실제 장례 비용 사례","실제 장례 영수증을 이름을 가리고 보여 줌",0,"사례와 영수증 사진 올리기"],
 ["공지사항","할인 행사나 휴무 등 알릴 내용",0,"공지 쓰기·내리기"],
@@ -333,7 +331,7 @@ const SECTS=[
 ];
 const LBL={1:"필요",2:"필요 없음"};
 const FIELDS=[["f_co","회사 이름"],["f_who","담당자 성함 / 연락처"],["f_tel","대표 전화"],["f_kakao","카카오톡 채널"],["f_dom","도메인"],["f_logo","로고 파일"],["f_price","상품 가격표"],["f_open","열고 싶은 날"],["f_mood","원하는 분위기"]];
-const KEY="sangjo-pick-v6";
+const KEY="sangjo-pick-v7";
 const REC=new Set(["회사 소개","장례 상품 안내","장례 절차 안내","자주 묻는 질문","간편 견적","전화 바로 걸기 버튼","카카오톡 상담 버튼","상담 신청서","늘 보이는 상담 버튼"]);
 const ENDPOINT="https://formsubmit.co/ajax/purify0902@gmail.com";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
