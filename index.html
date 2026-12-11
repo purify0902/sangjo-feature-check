@@ -141,8 +141,18 @@ footer{color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
 @media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav a{display:none}
-tbody th,thead th:first-child{width:5.2em}
-th,td{padding:10px 8px;font-size:14px}
+#compare table,#compare thead,#compare tbody{display:block}
+#compare tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+#compare thead th:first-child{display:none}
+#compare thead th{padding:10px 0;font-size:14px;width:auto}
+#compare tbody th{grid-column:1/-1;width:auto;padding:16px 0 4px;border:0;font-size:14px;font-weight:700;color:var(--head)}
+#compare td{padding:0 0 16px;font-size:14px;line-height:1.6;border-bottom:1px solid var(--hair)}
+#compare tr.sec td{grid-column:1/-1;padding:26px 0 8px;border-bottom:1px solid var(--line)}
+h3.sub{margin-top:30px}
+#list{margin-top:6px}
+.grp>summary h3{font-size:17px}
+.send{margin-top:28px}
+footer{padding-bottom:28px}
 .item{grid-template-columns:minmax(0,1fr);padding:16px 14px}
 .seg button{flex:1}
 .grp>summary{padding:14px}
