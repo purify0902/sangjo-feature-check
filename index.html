@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상조 홈페이지 기능 고르기</title>
+<meta name="claude:search" content="상조회사 홈페이지를 만들기 전에 참고 사이트 두 곳을 쉬운 말로 비교하고, 새 홈페이지에 넣을 기능을 고르는 체크리스트 페이지입니다. 첫 화면에는 분석 결과와 필요 기능 고르기 두 단계가 나란히 보입니다. 기능마다 꼭 필요, 있으면 좋음, 필요 없음 중 하나를 누르고 기본 정보를 적은 뒤 보내기 버튼으로 결과를 전달할 수 있습니다. 흰 바탕에 짙은 회색 글자와 토마토색 포인트를 쓴, 견적서와 같은 느낌의 안내 책자 모습입니다. 요구사항 조사표, 기능 선택표라고도 합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE 차분하고 정중한 상담 안내 — 웹을 모르는 분도 바로 이해하는 쉬운 말
+   IDEA 베러제이 견적서와 한 벌인 '상담 카드': 항목마다 동그라미를 치는 종이
+   PICTURE 기능 32개를 칸 하나씩 그린 선택 현황판, 고를 때마다 색이 채워짐
+   COLOUR 견적서 색: 흰 바탕, 짙은 회색 #5a5a5a 글자·굵은 선, 연회색 #c8c8c8 가는 선, 포인트 토마토 #FF6347
+   TYPE Noto Sans KR 하나로 제목·본문 (견적서처럼 고딕)
+   LAYOUT 넓은 화면: 제목·안내 왼쪽, 현황판 오른쪽 / 휴대폰: 제목, 현황판, 목록 순, 아래 고정 막대 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--ink:light-dark(#222222,#ececec);--head:light-dark(#5a5a5a,#d8d8d8);--mute:light-dark(#5a5a5a,#ababab);--acc:light-dark(#FF6347,#ff7a63);--acc-d:light-dark(#e5482e,#ff7a63);--ind:#5a5a5a;--ind-ink:#ffffff;--panel:light-dark(#f6f6f6,#202020);--line:light-dark(#c8c8c8,#3a3a3a);--c1:light-dark(#FF6347,#ff7a63);--c2:light-dark(#ffb4a6,#8a4537);--c3:light-dark(#c8c8c8,#444444);--new:light-dark(#e5482e,#ff9a86)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-weight:700;color:var(--head);line-height:1.25;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 10px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:5px solid var(--acc)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{color:var(--head);margin-right:auto}
+nav a{color:inherit;text-decoration:none;opacity:.85;padding:6px 0;font-size:15px}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--bg);color:var(--ink)}
+.hero .lead{color:var(--mute)}
+.hero .lead b{color:var(--acc-d)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch;margin-top:28px}
+.step{display:block;background:var(--panel);border-top:5px solid var(--acc);border-radius:14px;padding:24px;color:var(--ink);text-decoration:none}
+.step:hover{background:color-mix(in srgb,var(--acc) 7%,var(--panel))}
+.step:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.step .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:20px;margin-bottom:14px}
+.step h3{font-size:clamp(20px,2.4vw,24px);color:var(--head);margin-bottom:6px}
+.step p{color:var(--mute);margin:0 0 14px}
+.step em{font-style:normal;font-weight:700;color:var(--acc-d)}
+.arrow{align-self:center;font-size:32px;color:var(--acc)}
+.pbar{display:block;height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.small{font-size:14px;color:var(--mute);margin:16px 0 0}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+thead th{color:var(--head);font-weight:700;border-top:2px solid var(--ind);border-bottom:2px solid var(--ind)}
+tbody th{width:9.5em;font-weight:700;color:var(--head);background:var(--panel)}
+tr.sec td{background:transparent;font-weight:700;padding-top:22px;color:var(--acc-d);border-bottom:2px solid var(--ind)}
+td{white-space:pre-line}
+.btn:disabled{opacity:.6;cursor:wait}
+#preview{white-space:pre-wrap;font:15px/1.6 inherit;font-family:inherit;margin:14px 0 0;max-height:340px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap;color:var(--mute)}
+.tag.n{color:var(--new);border-color:currentColor}
+.sect{margin-top:30px}
+.sect>h3{font-size:20px;color:var(--acc-d);padding-bottom:8px;border-bottom:2px solid var(--ind)}
+.item{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.item .no{color:var(--mute);font-variant-numeric:tabular-nums}
+.item .txt p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.item .txt h4{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 15px inherit;font-family:inherit;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true][data-v="1"]{background:var(--c1);color:#fff}
+.seg button[aria-pressed=true][data-v="2"]{background:var(--c2);color:var(--ink)}
+.seg button[aria-pressed=true][data-v="3"]{background:var(--c3);color:var(--ink)}
+.memo{grid-column:2/4}
+.memo input{width:100%}
+.more{background:none;border:0;color:var(--acc-d);font:14px inherit;font-family:inherit;padding:4px 0;cursor:pointer;text-decoration:underline}
+.ex{opacity:.6}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+form.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:18px;max-width:900px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+.full{grid-column:1/-1}
+.out{background:var(--panel);border-top:5px solid var(--acc);border-radius:12px;padding:24px;margin-top:32px;max-width:900px}
+.out h3{font-size:20px;color:var(--head)}
+.out pre{white-space:pre-wrap;font:15px/1.6 inherit;font-family:inherit;margin:12px 0 0;max-height:340px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--acc-d);color:#fff;border:0;border-radius:10px;font:600 16px inherit;font-family:inherit;min-height:48px;padding:0 22px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.msg{color:var(--acc-d);font-weight:600}
+.bar{display:none}
+footer{background:var(--bg);color:var(--mute);font-size:14px;border-top:5px solid var(--ind)}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{justify-self:center;transform:rotate(90deg);font-size:26px;line-height:1}}
+@media(max-width:640px){
+nav a{display:none}
+.item{grid-template-columns:2em minmax(0,1fr)}
+.seg,.memo{grid-column:1/-1}
+.seg button{flex:1;padding:0 6px}
+form.info{grid-template-columns:minmax(0,1fr)}
+tbody th{width:5.5em}
+th,td{padding:10px 8px;font-size:14px}
+.bar{display:flex;position:sticky;bottom:0;z-index:5;background:var(--ind);color:#fff;justify-content:space-between;align-items:center;padding:10px 16px;font-size:15px}
+.bar a{color:#fff;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>상조 홈페이지 준비</b><a href="#compare">① 분석 결과</a><a href="#pick">② 필요 기능 고르기</a><a href="#info">③ 보내기</a></div></nav>
+
+<header class="band hero" id="guide"><div class="wrap">
+<h1>새 홈페이지에 어떤 기능을 넣을까요?</h1>
+<p class="lead" style="margin-top:12px">새 홈페이지의 중심은 <b>회사·상품 소개, 장례 비용 견적, 상담 신청</b> 세 가지입니다. 아래 순서대로 봐 주세요.</p>
+<div class="flow">
+<a class="step" href="#compare"><span class="num">1</span><h3>두 비교 사이트 분석 결과</h3><p>다른 상조회사 홈페이지 두 곳을 쉬운 말로 정리했습니다.</p><em>읽어 보기 ↓</em></a>
+<span class="arrow" aria-hidden="true">→</span>
+<a class="step" href="#pick"><span class="num">2</span><h3>신규 사이트 필요 기능</h3><p>기능마다 버튼 하나만 눌러 주세요.</p><em id="prog">32개 중 0개 고름</em><span class="pbar"><i id="pfill"></i></span></a>
+</div>
+</div></header>
+
+<section class="band" id="compare"><div class="wrap">
+<h2>① 두 비교 사이트 분석 결과</h2>
+<p class="lead">2026년 12월 11일에 두 홈페이지를 직접 열어 보고 정리했습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>에노스장례<br><small style="font-weight:400">www.enosh.or.kr</small></th><th>고이<br><small style="font-weight:400">www.goifuneral.co.kr</small></th></tr></thead>
+<tbody id="cmp"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="pick" style="background:var(--panel)"><div class="wrap">
+<h2>② 신규 사이트 필요 기능 고르기</h2>
+<p class="lead">기능마다 버튼 하나를 눌러 주세요. 잘 모르겠는 건 비워 두셔도 됩니다. 하고 싶은 말은 ‘메모 남기기’에 적어 주세요.</p>
+<div class="legend"><span><span class="tag">에노스</span> 에노스장례에 있음</span><span><span class="tag">고이</span> 고이에 있음</span><span><span class="tag">둘 다</span> 두 곳 모두 있음</span><span><span class="tag n">새로 제안</span> 두 곳엔 없지만 있으면 좋을 기능</span></div>
+<div class="item ex" aria-hidden="true" style="margin-top:18px"><span class="no">예시</span><div class="txt"><h4>전화 바로 걸기 버튼 <span class="tag">둘 다</span></h4><p>이렇게 눌러 주시면 됩니다.</p></div><div class="seg"><button tabindex="-1" data-v="1" aria-pressed="true">꼭 필요</button><button tabindex="-1">있으면 좋음</button><button tabindex="-1">필요 없음</button></div></div>
+<div id="list"></div>
+</div></section>
+
+<section class="band" id="info"><div class="wrap">
+<h2>③ 기본 정보 적고 보내기</h2>
+<p class="lead">아는 것만 적어 주세요. 비어 있어도 괜찮습니다.</p>
+<form class="info" id="infoForm" onsubmit="return false">
+<div><label for="f_co">회사 이름</label><input id="f_co"></div>
+<div><label for="f_who">담당자 / 연락처</label><input id="f_who"></div>
+<div><label for="f_tel">홈페이지에 표시할 대표 전화번호</label><input id="f_tel" inputmode="tel"></div>
+<div><label for="f_open">홈페이지 열고 싶은 날</label><input id="f_open" placeholder="예: 2027년 2월 중"></div>
+<div><label for="f_kakao">카카오톡 채널</label><select id="f_kakao"><option value="">선택</option><option>있음</option><option>없음</option><option>잘 모름</option></select></div>
+<div><label for="f_dom">인터넷 주소(도메인)</label><select id="f_dom"><option value="">선택</option><option>있음</option><option>없음</option><option>잘 모름</option></select></div>
+<div><label for="f_logo">회사 로고 파일</label><select id="f_logo"><option value="">선택</option><option>있음</option><option>없음</option></select></div>
+<div><label for="f_price">상품 가격표</label><select id="f_price"><option value="">선택</option><option>있음 (따로 보내겠음)</option><option>없음</option></select></div>
+<div class="full"><label for="f_mood">마음에 드는 분위기</label><input id="f_mood" placeholder="예: 차분하고 따뜻한 느낌, 깔끔하고 단정한 느낌"></div>
+<div class="full"><label for="f_etc">그 밖에 원하시는 점</label><textarea id="f_etc" placeholder="자유롭게 적어 주세요"></textarea></div>
+</form>
+<div class="out" id="send">
+<div class="btns"><button class="btn" id="sendBtn" type="button">보내기</button><span class="msg" id="msg" role="status"></span></div>
+<pre id="preview" hidden></pre>
+<p class="small">보내기를 누르면 고르신 내용이 베러제이로 바로 전달됩니다. <button class="more" id="reset" type="button">처음부터 다시 하기</button></p>
+</div>
+</div></section>
+
+<div class="bar" aria-hidden="true"><span id="barTxt">32개 중 0개 고름</span><a href="#send">보내기 ↓</a></div>
+<footer class="band"><div class="wrap">베러제이 · 상조회사 홈페이지 제작 준비 자료 · 2026년 12월 11일</div></footer>
+
+<script>
+{
+const CMP=[
+["한 줄 요약"],
+["어떤 곳?","인천의 작은 후불제 상조회사.\n대표가 직접 나서서 ‘비용을 다 보여 준다’는 점을 강조","서울의 규모 있는 장례 회사.\n상품과 장례 정보가 많은 ‘장례 종합 안내’ 느낌"],
+["첫인상","실제 영수증·가격표를 보여 주며\n“우리는 숨기지 않는다”로 믿음을 줌","업계의 문제점(바가지·추가금)을 먼저 짚고\n“우리는 다르다”로 설득"],
+["홈페이지 규모"],
+["메뉴","5개: 상조상품 / 무빈소장례 / 가족의 목소리(후기) / 장례식장 찾기 / 장지 찾기","5개: 장례견적 / 상품안내 / 장례절차 / 고객후기 / 시설 찾기"],
+["페이지 수","약 15쪽 + 장례 정보 글 17개\n→ 작고 단순한 편","약 20쪽 이상 + 블로그 글 다수\n→ 크고 내용이 많은 편"],
+["상품과 가격"],
+["상품 구성","상품 1개만 판매 (조문객 100명 기준)\n필요 없는 품목은 빼고 필요한 건 더하는 방식","장례 규모별 3가지\n무빈소 159만 원 / 가족장 289만 원 / 일반장 389만 원"],
+["가격 보여 주는 방법","품목 하나하나 가격을 모두 공개\n실제 장례 영수증 520건 공개","상품별 총액 공개\n“정해진 가격 그대로, 추가금 없음” 약속"],
+["견적 (비용 알아보기)"],
+["견적 방법","직접 품목을 골라 보는 ‘셀프 견적서’\n(빈소 있는 장례 / 무빈소 장례 따로)","지역과 예상 조문객 수만 고르면\n장례식장·화장장 비용을 계산해 줌"],
+["쉬운 정도","자세하지만 고를 게 많음","고를 게 적어 쉬움"],
+["상담 신청"],
+["상담 방법","전화 (24시간)\n카카오톡 상담\n이름·전화번호 남기기 (휴대폰 인증)","전화 (24시간 고객센터)\n상황별 상담 버튼: “지금 장례가 필요해요” / “미리 준비하고 싶어요”"],
+["그 밖의 특징"],
+["후기","손글씨 후기 사진을 그대로 올림 (약 170건)","후기 3,000건 이상, 지역·상품별로 골라 보기"],
+["믿음을 주는 장치","대표 이야기, 영수증 공개, 장례식장별 비용 비교","장례지도사 얼굴·평점 공개, 언론 기사 인용, 감사보고서 공개"],
+["눈여겨볼 점","가격을 투명하게 보여 주는 방식\n상담 신청까지 가는 길이 짧음","비용 계산이 쉽고 빠름\n처음 장례를 치르는 분을 위한 안내가 친절함"]
+];
+const E="에노스",G="고이",B="둘 다",N="새로 제안";
+const SECTS=[
+["회사·상품 소개","소개",[
+["회사 소개","회사가 어떤 곳인지, 대표 인사말, 위치 등을 보여 주는 화면",B],
+["장례 상품 안내","판매하는 상품과 가격을 보기 좋게 정리한 화면",B],
+["품목별 가격 공개","수의·관·차량 등 들어가는 품목마다 가격을 하나하나 보여 줌",E],
+["무빈소 장례 안내","빈소 없이 간소하게 치르는 장례를 따로 소개",B],
+["장례 절차 안내","돌아가신 직후부터 장례 후까지 해야 할 일을 순서대로 안내",B],
+["자주 묻는 질문","“비용은 언제 내나요?” 같은 질문과 답을 모아 둔 곳",G],
+["장례지도사 소개","장례를 맡는 직원의 사진·경력을 보여 줘서 믿음을 줌",G],
+["장례식장·장지 안내","함께 일하는 장례식장, 할인되는 곳, 장지(묘·봉안당) 정보",B],
+["고객 후기","이용하신 가족이 남긴 글이나 손글씨 후기 사진",B],
+["실제 장례 비용 사례","실제 치른 장례의 영수증을 (이름 가리고) 보여 줌",E],
+["장례 정보 글 / 블로그 연결","장례 상식 글을 올리거나, 운영 중인 블로그로 연결",B],
+["공지사항","할인 행사나 휴무 등 알릴 내용을 올리는 곳",G]]],
+["견적 (비용 알아보기)","견적",[
+["간편 견적","지역·조문객 수 등 2~3가지만 고르면 예상 비용이 바로 나옴",G],
+["자세한 셀프 견적","품목을 직접 넣고 빼면서 금액이 바뀌는 것을 볼 수 있음",E],
+["상품끼리 비교표","상품별로 무엇이 들어가고 얼마인지 나란히 비교",N],
+["견적 결과 받아 보기","계산한 견적을 문자나 카카오톡으로 받아 볼 수 있음",N],
+["견적 후 바로 상담 연결","견적을 본 뒤 ‘이대로 상담받기’ 버튼으로 바로 연락처 남기기",N]]],
+["상담 신청","상담",[
+["전화 바로 걸기 버튼","휴대폰에서 누르면 바로 회사로 전화가 걸림",B],
+["카카오톡 상담 버튼","누르면 회사 카카오톡 채널 대화창이 열림",E],
+["상담 신청서","이름·전화번호를 남기면 회사에서 전화를 드림",B],
+["상담 내용 고르기","‘지금 장례가 필요해요 / 미리 준비하고 싶어요’ 처럼 상황을 고르게 함",G],
+["통화 원하는 시간 고르기","편한 연락 시간을 남길 수 있음",N],
+["휴대폰 인증","장난 신청을 막기 위해 문자로 받은 번호를 넣게 함",E],
+["늘 보이는 상담 버튼","화면을 내려도 아래쪽에 전화·카톡 버튼이 계속 떠 있음",N],
+["신청 알림 받기","누가 상담을 신청하면 회사 담당자 휴대폰으로 바로 알림이 옴",N]]],
+["운영·관리","관리",[
+["내용 직접 고치기","가격·후기·공지를 회사에서 직접 고칠 수 있는 관리 화면",N],
+["상담 신청 목록 보기","들어온 상담 신청을 한곳에서 모아 보고 처리 여부 표시",N],
+["휴대폰 화면 맞춤","휴대폰으로 봐도 글씨·버튼이 보기 좋게 나옴",B],
+["네이버·구글 검색 노출","‘지역명 + 상조’로 검색했을 때 찾을 수 있도록 등록",N],
+["방문자 수 확인","하루에 몇 명이 들어왔는지, 어디서 왔는지 확인",N],
+["회원가입·로그인","가입한 고객이 자기 계약 내용을 볼 수 있는 곳",G],
+["알림 창(팝업)","홈페이지에 들어오면 행사·공지가 작은 창으로 뜸",E]]]
+];
+const LBL={1:"꼭 필요",2:"있으면 좋음",3:"필요 없음"};
+const FIELDS=[["f_co","회사 이름"],["f_who","담당자 / 연락처"],["f_tel","대표 전화번호"],["f_open","열고 싶은 날"],["f_kakao","카카오톡 채널"],["f_dom","도메인"],["f_logo","로고 파일"],["f_price","상품 가격표"],["f_mood","원하는 분위기"]];
+const KEY="sangjo-pick-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const items=[];
+SECTS.forEach((s,si)=>s[2].forEach((it,ii)=>items.push({id:"k"+si+"_"+ii,no:items.length+1,sec:si,name:it[0],desc:it[1],ref:it[2]})));
+
+let state={pick:{},memo:{},info:{}};
+const load=d=>{if(d&&d.pick)state={pick:d.pick||{},memo:d.memo||{},info:d.info||{}};};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+document.getElementById("cmp").innerHTML=CMP.map(r=>r.length===1?`<tr class="sec"><td colspan="3">${esc(r[0])}</td></tr>`:`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+
+document.getElementById("list").innerHTML=SECTS.map((s,si)=>`<div class="sect"><h3>${si+1}. ${esc(s[0])}</h3>${items.filter(i=>i.sec===si).map(i=>`
+<div class="item" id="${i.id}"><span class="no">${i.no}</span>
+<div class="txt"><h4>${esc(i.name)} <span class="tag${i.ref===N?" n":""}">${esc(i.ref)}</span></h4><p>${esc(i.desc)}</p></div>
+<div class="seg" role="group" aria-label="${esc(i.name)} 선택">${[1,2,3].map(v=>`<button type="button" data-id="${i.id}" data-v="${v}" aria-pressed="false">${LBL[v]}</button>`).join("")}</div>
+<div class="memo"><button class="more" type="button" data-memo="${i.id}">메모 남기기</button><input id="m_${i.id}" aria-label="${esc(i.name)} 메모" placeholder="하고 싶은 말을 적어 주세요" hidden></div>
+</div>`).join("")}</div>`).join("");
+
+const buildText=()=>{
+const L=["[상조 홈페이지 기능 선택 결과]"];const inf=[];
+FIELDS.forEach(([id,l])=>{const v=(state.info[id]||"").trim();if(v)inf.push(`${l}: ${v}`)});if(inf.length)L.push("",...inf);
+const groups=[[1],[2],[3],[0]];
+groups.forEach(([v])=>{const list=items.filter(i=>(state.pick[i.id]||0)===v);if(!list.length)return;
+L.push("",`■ ${v?LBL[v]:"아직 안 고름"} (${list.length}개)`);
+list.forEach(i=>{const m=(state.memo[i.id]||"").trim();L.push(`${i.no}. ${i.name}${m?` — 메모: ${m}`:""}`)})});
+const etc=(state.info.f_etc||"").trim();if(etc)L.push("","■ 그 밖에 원하시는 점",etc);
+return L.join("\n");
+};
+
+const render=()=>{
+const c={0:0,1:0,2:0,3:0};
+items.forEach(i=>{const v=state.pick[i.id]||0;c[v]++;
+
+document.querySelectorAll(`.seg button[data-id="${i.id}"]`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===v)));
+const inp=document.getElementById("m_"+i.id);const m=state.memo[i.id]||"";if(document.activeElement!==inp)inp.value=m;if(m)inp.hidden=false;});
+const done=items.length-c[0],pt=`${items.length}개 중 ${done}개 고름`;document.getElementById("prog").textContent=pt;document.getElementById("barTxt").textContent=pt;document.getElementById("pfill").style.width=(done/items.length*100)+"%";
+FIELDS.concat([["f_etc"]]).forEach(([id])=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=state.info[id]||""});
+document.getElementById("preview").textContent=buildText();
+};
+
+document.addEventListener("click",e=>{
+const b=e.target.closest(".seg button[data-id]");
+if(b){const id=b.dataset.id,v=+b.dataset.v;if(state.pick[id]===v)delete state.pick[id];else state.pick[id]=v;save();render();return}
+const mb=e.target.closest("[data-memo]");
+if(mb){const inp=document.getElementById("m_"+mb.dataset.memo);inp.hidden=false;inp.focus()}
+});
+document.getElementById("list").addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("m_")){state.memo[e.target.id.slice(2)]=e.target.value;save();document.getElementById("preview").textContent=buildText()}});
+document.getElementById("infoForm").addEventListener("input",e=>{state.info[e.target.id]=e.target.value;save();document.getElementById("preview").textContent=buildText()});
+
+const msg=document.getElementById("msg");
+const ENDPOINT="https://formsubmit.co/ajax/purify0902@gmail.com";
+const sendBtn=document.getElementById("sendBtn"),pre=document.getElementById("preview");
+const fallback=async t=>{pre.hidden=false;try{await navigator.clipboard.writeText(t);msg.textContent="전송이 되지 않아 내용을 복사해 두었습니다. 카카오톡이나 문자로 붙여 넣어 보내 주세요."}catch(e){msg.textContent="전송이 되지 않았습니다. 아래 글을 길게 눌러 복사해 카카오톡이나 문자로 보내 주세요."}};
+sendBtn.addEventListener("click",async()=>{
+const picked=Object.keys(state.pick).length;
+if(!picked&&!Object.values(state.info).some(v=>String(v).trim())){msg.textContent="아직 고른 기능이 없습니다. 위에서 먼저 골라 주세요.";return}
+const t=buildText(),co=(state.info.f_co||"").trim();
+sendBtn.disabled=true;sendBtn.textContent="보내는 중…";msg.textContent="";
+try{
+const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:`[상조 홈페이지] 기능 선택 결과${co?" - "+co:""}`,_template:"box",_captcha:"false","회사 이름":co||"(안 적음)","고른 기능 수":`${picked} / ${items.length}`,"선택 결과":t})});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&String(j.success)==="true"){msg.textContent="보냈습니다. 감사합니다! 확인 후 연락드리겠습니다.";sendBtn.textContent="다시 보내기";pre.hidden=true}
+else{sendBtn.textContent="보내기";await fallback(t)}
+}catch(e){sendBtn.textContent="보내기";await fallback(t)}
+sendBtn.disabled=false;
+});
+const resetBtn=document.getElementById("reset");let armed=false;
+resetBtn.addEventListener("click",()=>{
+if(!armed){armed=true;resetBtn.textContent="한 번 더 누르면 모두 지워집니다";setTimeout(()=>{armed=false;resetBtn.textContent="처음부터 다시 하기"},4000);return}
+armed=false;resetBtn.textContent="처음부터 다시 하기";state={pick:{},memo:{},info:{}};save();
+document.querySelectorAll(".memo input").forEach(i=>{i.value="";i.hidden=true});render();msg.textContent="모두 지웠습니다.";
+});
+
+const start=d=>{
+try{const s=localStorage.getItem(KEY);if(s)load(JSON.parse(s))}catch(e){}
+if(d&&d.pick&&Object.keys(d.pick).length)load(d);
+render();
+};
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
