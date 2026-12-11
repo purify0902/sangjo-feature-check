@@ -41,6 +41,8 @@ th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px sol
 thead th{color:var(--head);border-top:2px solid var(--ind);border-bottom:2px solid var(--ind)}
 tbody th{width:8.5em;color:var(--head);background:var(--panel)}
 td{white-space:pre-line}
+h3.sub{font-size:18px;margin:26px 0 0;padding-left:10px;border-left:4px solid var(--acc)}
+tr.sec td{font-weight:700;color:var(--acc-d);background:transparent;padding-top:20px;border-bottom:2px solid var(--ind)}
 details.more{margin-top:14px}
 details.more>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--acc-d);font-weight:700}
 .base{background:var(--bg);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;margin:16px 0 0}
@@ -110,14 +112,17 @@ th,td{padding:10px 8px;font-size:14px}
 
 <section class="band" id="compare" style="background:var(--panel)"><div class="wrap">
 <h2>① 두 비교 사이트 분석 결과</h2>
+<h3 class="sub">핵심 차이</h3>
 <div class="scroll"><table>
 <thead><tr><th></th><th>에노스장례</th><th>고이</th></tr></thead>
 <tbody id="cmpCore"></tbody>
 </table></div>
-<details class="more"><summary>자세히 보기 (전체 비교)</summary>
-<div class="scroll"><table><tbody id="cmpMore"></tbody></table></div>
+<h3 class="sub">자세히 보기</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>에노스장례</th><th>고이</th></tr></thead>
+<tbody id="cmpMore"></tbody>
+</table></div>
 <p class="small">에노스장례 www.enosh.or.kr · 고이 www.goifuneral.co.kr</p>
-</details>
 </div></section>
 
 <section class="band" id="pick"><div class="wrap">
@@ -167,13 +172,16 @@ const CORE=[
 ["상담","전화 · 카카오톡 · 연락처 남기기","전화 · 상황별 상담 버튼\n(지금 필요해요 / 미리 준비)"]
 ];
 const MORE=[
-["첫인상","실제 영수증·가격표로 “숨기지 않는다”는 믿음을 줌","업계 문제(바가지·추가금)를 짚고 “우리는 다르다”로 설득"],
+["홈페이지 규모"],
 ["메뉴","5개: 상조상품 / 무빈소장례 / 후기 / 장례식장 찾기 / 장지 찾기","5개: 장례견적 / 상품안내 / 장례절차 / 고객후기 / 시설 찾기"],
-["페이지 수","약 15쪽 + 장례 정보 글 17개 (작고 단순)","약 20쪽 이상 + 블로그 글 다수 (크고 내용이 많음)"],
+["페이지 수","약 15쪽 + 장례 정보 글 17개\n→ 작고 단순한 편","약 20쪽 이상 + 블로그 글 다수\n→ 크고 내용이 많은 편"],
+["신뢰를 주는 방법"],
+["첫인상","실제 영수증·가격표로\n“숨기지 않는다”는 믿음을 줌","업계 문제(바가지·추가금)를 짚고\n“우리는 다르다”로 설득"],
 ["가격 공개","실제 장례 영수증 520건 공개","“정해진 가격 그대로, 추가금 없음” 약속"],
 ["후기","손글씨 후기 사진 (약 170건)","후기 3,000건 이상, 지역·상품별로 골라 보기"],
-["믿음 주는 장치","대표 이야기, 장례식장별 비용 비교","장례지도사 얼굴·평점, 언론 기사, 감사보고서 공개"],
-["눈여겨볼 점","가격을 투명하게 보여 주는 방식, 짧은 상담 동선","쉽고 빠른 비용 계산, 처음 치르는 분을 위한 친절한 안내"]
+["그 밖의 장치","대표 이야기, 장례식장별 비용 비교","장례지도사 얼굴·평점, 언론 기사, 감사보고서 공개"],
+["새 홈페이지에 참고할 점"],
+["눈여겨볼 점","가격을 투명하게 보여 주는 방식\n상담까지 가는 길이 짧음","쉽고 빠른 비용 계산\n처음 치르는 분을 위한 친절한 안내"]
 ];
 const N=1;
 const SECTS=[
@@ -227,7 +235,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 
 const row=r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`;
 $("cmpCore").innerHTML=CORE.map(row).join("");
-$("cmpMore").innerHTML=MORE.map(row).join("");
+$("cmpMore").innerHTML=MORE.map(r=>r.length===1?`<tr class="sec"><td colspan="3">${esc(r[0])}</td></tr>`:row(r)).join("");
 
 $("list").innerHTML=SECTS.map((s,si)=>`<details class="grp" id="g${si}"${si===0?" open":""}>
 <summary><h3>${esc(s[0])}</h3><span class="cnt" id="c${si}"></span></summary>
