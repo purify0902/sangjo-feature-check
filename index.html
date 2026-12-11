@@ -92,12 +92,16 @@ textarea{min-height:120px;resize:vertical}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .msg{color:var(--acc-d);font-weight:600}
 .bar{display:none}
+.nw{white-space:nowrap}
 footer{background:var(--bg);color:var(--mute);font-size:13px;border-top:5px solid var(--ind)}
 @media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{justify-self:center;transform:rotate(90deg);font-size:25px;line-height:1}}
 @media(max-width:640px){
 nav a{display:none}
-.item{grid-template-columns:2em minmax(0,1fr)}
-.seg,.memo{grid-column:1/-1}
+.item{grid-template-columns:1.6em minmax(0,1fr);align-items:start;gap:10px 8px;padding:16px 0}
+.item .no{line-height:1.6;font-weight:600}
+.seg,.memo{grid-column:2/3}
+.out{padding:20px}
+.out .btn{width:100%}
 .seg button{flex:1;padding:0 6px}
 form.info{grid-template-columns:minmax(0,1fr)}
 tbody th{width:5.5em}
@@ -160,7 +164,7 @@ th,td{padding:10px 8px;font-size:13px}
 </div></section>
 
 <div class="bar" aria-hidden="true"><span id="barTxt">32개 중 0개 고름</span><a href="#send">보내기 ↓</a></div>
-<footer class="band"><div class="wrap">베러제이 · 상조회사 홈페이지 제작 준비 자료 · 2026년 12월 11일</div></footer>
+<footer class="band"><div class="wrap"><span class="nw">베러제이</span> · <span class="nw">상조회사 홈페이지 제작 준비 자료</span> · <span class="nw">2026년 12월 11일</span></div></footer>
 
 <script>
 {
